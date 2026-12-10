@@ -1,0 +1,10 @@
+daten/
+modelle/
+*.nii
+*.nii.gz
+*.dcm
+*.mgz
+*.msh
+*.pt
+*.pth
+__pycache__/

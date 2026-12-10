@@ -1,0 +1,180 @@
+{
+ "einstellungen": {
+  "ziel": "gewebe",
+  "art": "trainable",
+  "koepfe": 40,
+  "pruefkoepfe": 3,
+  "epochen": 30,
+  "stapel": 32,
+  "startwert": 0,
+  "vortraining": "gewebe_k40_s0",
+  "test": false
+ },
+ "minuten": 28.0,
+ "verlauf": [
+  {
+   "epoche": 1,
+   "verlust": 0.41617,
+   "validierung": 0.5738
+  },
+  {
+   "epoche": 2,
+   "verlust": 0.16698,
+   "validierung": 0.7172
+  },
+  {
+   "epoche": 3,
+   "verlust": 0.09432,
+   "validierung": 0.7325
+  },
+  {
+   "epoche": 4,
+   "verlust": 0.07986,
+   "validierung": 0.6896
+  },
+  {
+   "epoche": 5,
+   "verlust": 0.07296,
+   "validierung": 0.8751
+  },
+  {
+   "epoche": 6,
+   "verlust": 0.07661,
+   "validierung": 0.875
+  },
+  {
+   "epoche": 7,
+   "verlust": 0.06881,
+   "validierung": 0.8771
+  },
+  {
+   "epoche": 8,
+   "verlust": 0.06467,
+   "validierung": 0.8789
+  },
+  {
+   "epoche": 9,
+   "verlust": 0.06205,
+   "validierung": 0.8821
+  },
+  {
+   "epoche": 10,
+   "verlust": 0.06009,
+   "validierung": 0.8795
+  },
+  {
+   "epoche": 11,
+   "verlust": 0.0596,
+   "validierung": 0.8825
+  },
+  {
+   "epoche": 12,
+   "verlust": 0.05679,
+   "validierung": 0.8886
+  },
+  {
+   "epoche": 13,
+   "verlust": 0.05535,
+   "validierung": 0.8893
+  },
+  {
+   "epoche": 14,
+   "verlust": 0.055,
+   "validierung": 0.8895
+  },
+  {
+   "epoche": 15,
+   "verlust": 0.05909,
+   "validierung": 0.7349
+  },
+  {
+   "epoche": 16,
+   "verlust": 0.07761,
+   "validierung": 0.8519
+  },
+  {
+   "epoche": 17,
+   "verlust": 0.07336,
+   "validierung": 0.8803
+  },
+  {
+   "epoche": 18,
+   "verlust": 0.05956,
+   "validierung": 0.8773
+  },
+  {
+   "epoche": 19,
+   "verlust": 0.05703,
+   "validierung": 0.7199
+  },
+  {
+   "epoche": 20,
+   "verlust": 0.07336,
+   "validierung": 0.8851
+  },
+  {
+   "epoche": 21,
+   "verlust": 0.05747,
+   "validierung": 0.8764
+  },
+  {
+   "epoche": 22,
+   "verlust": 0.05951,
+   "validierung": 0.8837
+  },
+  {
+   "epoche": 23,
+   "verlust": 0.05513,
+   "validierung": 0.8889
+  },
+  {
+   "epoche": 24,
+   "verlust": 0.05387,
+   "validierung": 0.8878
+  },
+  {
+   "epoche": 25,
+   "verlust": 0.05278,
+   "validierung": 0.8797
+  },
+  {
+   "epoche": 26,
+   "verlust": 0.0549,
+   "validierung": 0.8856
+  },
+  {
+   "epoche": 27,
+   "verlust": 0.05177,
+   "validierung": 0.8891
+  },
+  {
+   "epoche": 28,
+   "verlust": 0.06297,
+   "validierung": 0.8829
+  },
+  {
+   "epoche": 29,
+   "verlust": 0.05571,
+   "validierung": 0.8859
+  },
+  {
+   "epoche": 30,
+   "verlust": 0.05509,
+   "validierung": 0.8888
+  }
+ ],
+ "validierung": {
+  "mittel": 0.8966,
+  "streuung": 0.0102,
+  "Hintergrund": 0.9972,
+  "Knochen": 0.8555,
+  "Kleinhirn": 0.9621,
+  "Liquor": 0.8953,
+  "Graue Substanz": 0.9281,
+  "Schleimhaut": 0.7063,
+  "Haut": 0.9278,
+  "Glaskörper": 0.9524,
+  "Weiße Substanz": 0.9453,
+  "Andere": 0.8544
+ }
+}

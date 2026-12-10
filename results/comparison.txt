@@ -1,0 +1,25 @@
+Hintergrund {0.0: 51233987}
+Knochen {0.02: 5432035}
+Kleinhirn {0.13: 1135627}
+Liquor {2.0: 2761829}
+Graue Substanz {0.1: 5478628}
+Schleimhaut {0.07: 317404}
+Haut {0.1: 4790555}
+Glaskörper {1.5: 126215}
+Weiße Substanz {0.07: 4403602}
+Andere {0.34: 3195891, 0.04: 658850, 0.08: 1485441, 0.5: 386000, 0.7: 266841}
+tabelle 0.0523 +- 0.0087 {'Knochen': 0.0519, 'Kleinhirn': 0.0414, 'Liquor': 0.1828, 'Graue Substanz': 0.0501, 'Schleimhaut': 0.0335, 'Haut': 0.0105, 'Glaskörper': 0.0399, 'Weiße Substanz': 0.0082} ohne Liquor 0.0337
+fixed 0.0543 +- 0.0075 {'Knochen': 0.0294, 'Kleinhirn': 0.0366, 'Liquor': 0.1928, 'Graue Substanz': 0.0488, 'Schleimhaut': 0.0362, 'Haut': 0.0111, 'Glaskörper': 0.0726, 'Weiße Substanz': 0.0066} ohne Liquor 0.0345
+trainable 0.0545 +- 0.0081 {'Knochen': 0.0301, 'Kleinhirn': 0.0364, 'Liquor': 0.1829, 'Graue Substanz': 0.0544, 'Schleimhaut': 0.0335, 'Haut': 0.0197, 'Glaskörper': 0.0698, 'Weiße Substanz': 0.0094} ohne Liquor 0.0362
+neu 0.0634 +- 0.0073 {'Knochen': 0.0289, 'Kleinhirn': 0.0234, 'Liquor': 0.2827, 'Graue Substanz': 0.0495, 'Schleimhaut': 0.0257, 'Haut': 0.0111, 'Glaskörper': 0.0797, 'Weiße Substanz': 0.0061} ohne Liquor 0.0321
+unet 0.0645 +- 0.0086 {'Knochen': 0.0295, 'Kleinhirn': 0.0256, 'Liquor': 0.251, 'Graue Substanz': 0.0454, 'Schleimhaut': 0.0261, 'Haut': 0.012, 'Glaskörper': 0.1213, 'Weiße Substanz': 0.0049} ohne Liquor 0.0378
+tabelle - fixed: -0.0020 [-0.0032, -0.0008]  tabelle besser bei 12/16
+tabelle - trainable: -0.0022 [-0.0050, +0.0000]  tabelle besser bei 11/16
+tabelle - neu: -0.0111 [-0.0129, -0.0091]  tabelle besser bei 16/16
+tabelle - unet: -0.0122 [-0.0140, -0.0104]  tabelle besser bei 16/16
+fixed - trainable: -0.0003 [-0.0024, +0.0013]  fixed besser bei 6/16
+fixed - neu: -0.0091 [-0.0104, -0.0078]  fixed besser bei 16/16
+fixed - unet: -0.0102 [-0.0113, -0.0090]  fixed besser bei 16/16
+trainable - neu: -0.0089 [-0.0105, -0.0067]  trainable besser bei 15/16
+trainable - unet: -0.0100 [-0.0118, -0.0077]  trainable besser bei 15/16
+neu - unet: -0.0011 [-0.0024, +0.0003]  neu besser bei 11/16
