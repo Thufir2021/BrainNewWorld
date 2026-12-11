@@ -1,6 +1,6 @@
 # Recherche: Heterogene Tumorleitfähigkeit für die nTMS-Lokalisation
 
-Stand: 11.12.2026. Erstellt mit KI-Unterstützung (Claude, Skill „deep-research“, verkürzter Ablauf). Quellen wurden über Web-Suche und Abstracts geprüft. Volltexte gelesen: nur Paper 1–3 (siehe PLAN.md) und AutoSimTTF in Teilen. Alle anderen Angaben stammen aus Abstracts und Suchauszügen und sind vor dem Zitieren im Volltext zu prüfen.
+Erstellt mit KI-Unterstützung (Claude, Skill „deep-research“, verkürzter Ablauf). Quellen wurden über Web-Suche und Abstracts geprüft. Volltexte gelesen: nur Paper 1–3 (siehe PLAN.md) und AutoSimTTF in Teilen. Alle anderen Angaben stammen aus Abstracts und Suchauszügen und sind vor dem Zitieren im Volltext zu prüfen.
 
 ## Fragestellung
 

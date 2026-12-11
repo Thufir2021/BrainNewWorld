@@ -1,6 +1,6 @@
 # BrainNewWorld: Plan
 
-Stand 11.12.2026 · nur Forschung · Literatur: `RECHERCHE.md`
+Nur Forschung · Literatur: `RECHERCHE.md`
 
 ## Ziel
 
