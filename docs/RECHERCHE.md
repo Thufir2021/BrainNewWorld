@@ -1,6 +1,6 @@
 # Recherche: Heterogene Tumorleitfähigkeit für die nTMS-Lokalisation
 
-Erstellt mit KI-Unterstützung (Claude, Skill „deep-research“, verkürzter Ablauf). Quellen wurden über Web-Suche und Abstracts geprüft. Volltexte gelesen: nur Paper 1–3 (siehe PLAN.md) und AutoSimTTF in Teilen. Alle anderen Angaben stammen aus Abstracts und Suchauszügen und sind vor dem Zitieren im Volltext zu prüfen.
+Erstellt mit KI-Unterstützung (Claude, Skill „deep-research“, verkürzter Ablauf). Quellen wurden über Web-Suche und Abstracts geprüft. Volltexte gelesen: nur Paper 1–3 (siehe README) und AutoSimTTF in Teilen. Alle anderen Angaben stammen aus Abstracts und Suchauszügen und sind vor dem Zitieren im Volltext zu prüfen.
 
 ## Fragestellung
 
@@ -102,7 +102,7 @@ Nur aus Suchauszügen. Die Volltexte waren hinter Cookie-Sperren oder Logins, vo
 - **Physics-informed neural operators (2026), Sci. Rep. [25]:** sagen das TMS-E-Feld auf Volumennetzen voraus, nach eigener Angabe erstmals auch an Tumorpatienten getestet. Trainiert auf 75 IXI-Köpfen. Relevant für die schnelle Rechnung vieler Spulenpositionen.
 - **Mills-Nithi-Algorithmus (2026), Clin. Neurophysiol. Pract. [26]:** andere Reizschwelle für die nTMS-Kartierung, 11 Gesunde und 14 Tumorpatienten. Ergebnisse im Auszug nicht sichtbar. Relevant, weil die Reizstärke die Karte und damit den CoG beeinflusst.
 - **Standardisiertes nTMS-Protokoll (2026), JoVE [27]:** Ablauf der Motorkartierung bei Läsionen. Nützlich für die Beschreibung klinischer Daten.
-- **Unsicherheit der E-Feld-Rechnung (Preprints 2026) [28, 29]:** Unsicherheit der Leitwerte ≈ 4,1 % am Feldmaximum. Numerische Details verschieben das Maximum um 0,5–1,4 mm. Das ist die Grundlage der Schwelle im Inpainting-Test (PLAN.md).
+- **Unsicherheit der E-Feld-Rechnung (Preprints 2026) [28, 29]:** Unsicherheit der Leitwerte ≈ 4,1 % am Feldmaximum. Numerische Details verschieben das Maximum um 0,5–1,4 mm. Das ist die Grundlage der Schwelle im Inpainting-Test (README, Schritt II).
 - **SimNIBS:** Aktuell ist 4.6.0. Eine eingebaute Tumor-Segmentierung in charm wurde nicht gefunden, es bleibt bei `add_tissues_to_upsampled`.
 - **Kostenträger:** Eine US-Versicherung stuft nTMS vor Tumor-OPs weiter als „investigational“ ein (Stand Mai 2026). Das ist keine Leitlinie, aber ein Hinweis, dass die Evidenz noch als dünn gilt.
 

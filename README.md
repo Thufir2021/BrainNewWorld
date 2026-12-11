@@ -1,8 +1,8 @@
 # BrainNewWorld
 
-Estimates the voxel-wise electrical conductivity of the human head directly from T1- and T2-weighted MRI data, without requiring explicit tissue segmentation.
+Estimates the voxel-wise electrical conductivity of the human head directly from T1- and T2-weighted MRI, without tissue segmentation at prediction time.
 
-The long-term goal is to improve electric field simulations for navigated transcranial magnetic stimulation (nTMS). In particular, the approach aims to address a limitation of conventional tools such as SimNIBS, which do not explicitly distinguish tumour tissue from surrounding brain tissue in their standard head models. By accounting for the heterogeneous composition of brain tumours, including necrotic cores, peritumoral oedema and active tumour rims, the model aims to provide more realistic conductivity distributions and, consequently, more accurate electric field predictions.
+The long-term goal is more accurate electric field simulations for navigated transcranial magnetic stimulation (nTMS) in patients with brain tumours. Clinical navigation systems use simple head models, and the standard segmentation of tools such as SimNIBS does not distinguish tumour tissue from surrounding brain. By accounting for the heterogeneous composition of tumours, including necrotic cores, peritumoral oedema and active tumour rims, the model aims to provide more realistic conductivity maps and, in turn, a more precise localisation of the motor hotspot and centre of gravity, validated against direct cortical stimulation.
 
 > **Status: work in progress, not published.** There is no paper and no peer review yet, and trained weights
 > are not released. Research code only. Not a medical device, not for clinical use.
@@ -20,6 +20,7 @@ detail open, the choice is listed at the top of `src/modell.py`. Code and commen
 | `src/trainieren.py` | pretraining on tissues, training on conductivity, evaluation |
 | `src/vergleichen.py` | compares all models head by head, including a simple table baseline |
 | `results/` | settings, training curves and scores of every run, plus the comparison log |
+| `docs/RECHERCHE.md` | literature review behind the plan (German) |
 
 ## Results so far
 
@@ -46,9 +47,14 @@ a tumour has not been shown.
 **Limits.** One training run per model. Three of the 16 validation heads were also used to pick the best epoch.
 The 30 test heads have not been evaluated yet.
 
-## Roadmap
+**Skull and CSF.** Compared with SimNIBS on three heads, the SHARM labels agree well for brain (Dice 0.95), less for
+CSF (0.72) and poorly for skull (0.63); SHARM makes the skull 40–60 % thicker. Step I below settles this.
 
-Healthy heads (above) are done. Next, the tumour. Details in German: [docs/PLAN.md](docs/PLAN.md).
+## Plan
+
+The core problem: there are no measured conductivity maps of the head at TMS frequencies, so every training target
+is an assumption. The plan therefore builds clean tumour head models first, then the model, and checks the maps
+with tests that do not share the training assumptions.
 
 | Step | Title | Content |
 |---|---|---|
@@ -60,6 +66,58 @@ Healthy heads (above) are done. Next, the tumour. Details in German: [docs/PLAN.
 | VI | Check the maps | synthetic heads, measured order, ADEPT |
 | VII | Electric field | predicted maps in SimNIBS, compute the nTMS field |
 | VIII | Localisation | find hotspot and centre of gravity, measure distance to direct cortical stimulation |
+
+**I. Skull**
+- IXI025 as a third, independent reference next to SHARM and SimNIBS
+- if still unclear: weight skull and CSF lower in the loss (e.g. 0.5) and report them separately
+
+**II. Tumour head models.** `charm` has no tumour class and leaves a hole. Per head:
+- TumorSynth: whole tumour plus oedema, enhancing tumour and necrosis (input T1 with contrast, optional T2 and FLAIR)
+- optional inpainting (FastSurfer-LIT or Virtual Brain Grafting) so that `charm` sees a normal brain
+- `charm` for scalp, skull, CSF, grey and white matter
+- insert tumour zones with `add_tissues_to_upsampled`, re-mesh with `charm --mesh`, own conductivity per zone
+- inpainting is dropped if, without it, the field at M1 changes by less than 5 % and its peak moves less than 2 mm
+  (about the size of conductivity uncertainty and numerical error in the literature); tested on three heads:
+  small tumour far from M1, large tumour, tumour at M1
+
+**III. TCIA data**
+- only whole heads with skull and T1 or T2 (skull-stripped sets such as BraTS are used for tumour zones only)
+- per collection: licence, number of subjects, sequences; data stay local
+
+**IV. Tumour targets**
+- start: the formula from Kubota et al. (arXiv 2509.14660)
+- guide rail: intraoperative measurements give the order necrosis > active tumour > oedema > white matter;
+  the order is used, not the absolute values (measured at 140 Hz)
+- candidate: training without voxel-wise targets via statistics, rank and smoothness losses
+  (Kubota, Yamasaki, Hirata 2026, *J. Neural Eng.* 23 046007)
+
+**V. Tumour model**
+- reproduce the tumour extension first, then own changes one at a time, three seeds each:
+  loss on log σ, randomised or rank-based targets, per-voxel uncertainty, five neighbouring slices as input
+- baselines in every comparison: tissue + table, one fixed tumour value, formula without a network
+- labels from `charm` and TumorSynth are pseudo-labels, so step VI decides, not the training error
+
+**VI. Check the maps**
+- synthetic heads: real tumour shapes in healthy heads with a known conductivity map
+- measured order of tumour zones
+- ADEPT (simulated brains with known conductivity)
+- optional: MR electrical properties tomography or tissue samples
+
+**VII. Electric field**
+- map conductivity onto the SimNIBS mesh, one value per element
+- tests: sphere with analytic solution; fixed values must reproduce standard SimNIBS
+- Monte Carlo over conductivity ranges
+
+**VIII. Localisation**
+- hotspot and centre of gravity as in Kubota et al. (2025, *Phys. Med. Biol.* 70 225009), plus nonlinear regression
+  after Weise and Numssen
+- compare sphere model, SimNIBS with fixed values, one fixed tumour value and the predicted maps in the same patients
+- direct cortical stimulation is used for testing only, never for fitting
+- reference: nTMS alone is 11.4 ± 8.3 mm from direct stimulation (Weiss Lucas et al. 2020); a gain is most
+  likely where M1 lies in or next to the tumour, so results are split by distance to the tumour
+
+**Reproducibility.** Fixed split by subject (150 / 16 / 30), test heads used once per phase, MLflow for runs,
+one config file per run, pinned package versions, Snakemake for the head-model chain. Patient data never enter Git.
 
 ## Run it
 
@@ -91,7 +149,13 @@ This repository contains no images. The scripts download them from the original 
 ## References
 
 - Kubota, Kodera, Hirata 2025, *Phys. Med. Biol.* 70 105002 (CondNet-TART)
-- Kubota et al., [arXiv:2509.14660](https://arxiv.org/abs/2509.14660)
+- Kubota et al. 2025, *Phys. Med. Biol.* 70 225009 (localisation)
+- Kubota et al., [arXiv:2509.14660](https://arxiv.org/abs/2509.14660) (tumour conductivity)
+- Kubota, Yamasaki, Hirata 2026, *J. Neural Eng.* 23 046007
+- Weiss Lucas et al. 2020, *Hum. Brain Mapp.* 41, 3970
+- TumorSynth: [FreeSurfer wiki](https://surfer.nmr.mgh.harvard.edu/fswiki/TumorSynth);
+  SimNIBS [`add_tissues_to_upsampled`](https://simnibs.github.io/simnibs/build/html/documentation/command_line/add_tissues_to_upsampled.html)
+- Full list: [docs/RECHERCHE.md](docs/RECHERCHE.md)
 
 ## Licence
 
