@@ -1,8 +1,8 @@
 # BrainNewWorld
 
-Estimates the electrical conductivity of every voxel in a human head from T1 and T2 MRI.
-The long-term goal is more accurate electric field models for navigated brain stimulation (nTMS),
-including heads with a tumour, where one fixed value per tissue may not be enough.
+Estimates the voxel-wise electrical conductivity of the human head directly from T1- and T2-weighted MRI data, without requiring explicit tissue segmentation.
+
+The long-term goal is to improve electric field simulations for navigated transcranial magnetic stimulation (nTMS). In particular, the approach aims to address a limitation of conventional tools such as SimNIBS, which do not explicitly distinguish tumour tissue from surrounding brain tissue in their standard head models. By accounting for the heterogeneous composition of brain tumours, including necrotic cores, peritumoral oedema and active tumour rims, the model aims to provide more realistic conductivity distributions and, consequently, more accurate electric field predictions.
 
 > **Status: work in progress, not published.** There is no paper and no peer review yet, and trained weights
 > are not released. Research code only. Not a medical device, not for clinical use.
