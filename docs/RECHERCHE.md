@@ -69,6 +69,8 @@ Erstellt mit KI-Unterstützung (Claude, Skill „deep-research“, verkürzter A
 - Läsionen nach Schlaganfall ändern das Feld lokal, aber nicht seinen Mittelwert. Der Abstand von Spule zu Hirnrinde wirkt stärker [22].
 - In TTFields-Simulationen bildet gut leitendes Tumorgewebe einen bevorzugten Strompfad und verstärkt das Feld an den Tumorrändern [23].
 
+- **Schädel und Liquor bei TMS:** Unsichere Leitfähigkeiten ändern bei TMS vor allem die Stärke des Feldes, kaum Richtung und Verteilung. Bei TMS wirken vor allem graue und weiße Substanz; Schädel und Haut zählen erst bei tDCS [32]. Die **Form** zählt dagegen: Die Gyri ändern die Feldstärke in der grauen Substanz um bis zu 51 %, die Stromrichtung bestimmt vor allem die Grenze zwischen Liquor und Schädel [33]. Für Schritt I heißt das: Der Leitwert des Schädels ist für TMS zweitrangig, die Lage der inneren Schädelgrenze nicht. Deshalb wird sie in Schritt VII als Variante simuliert (IT'IS- gegen SimNIBS-Schädel).
+
 **Folgerung:** Ein messbarer Gewinn ist vor allem dort zu erwarten, wo die motorische Hirnrinde **im oder direkt am** Tumor liegt. Die Auswertung muss danach getrennt erfolgen.
 
 ### 7. Daten und Modalitäten
@@ -169,3 +171,5 @@ Nur aus Suchauszügen. Die Volltexte waren hinter Cookie-Sperren oder Logins, vo
 29. cuNIBS: fast, feasible and reproducible TMS electric-field modeling (2026, Preprint). https://arxiv.org/pdf/2612.14994
 30. Saturnino, G. B., Madsen, K. H., Thielscher, A. Efficient electric field simulations for transcranial brain stimulation. bioRxiv 541409. https://www.biorxiv.org/content/10.1101/541409v1.full.pdf
 31. Evaluation and comparison of simulated electric field differences using three image segmentation methods for TMS. Springer. https://link.springer.com/chapter/10.1007/978-3-031-15451-5_5
+32. Saturnino, G. B., Thielscher, A., Madsen, K. H., Knösche, T. R., Weise, K. A principled approach to conductivity uncertainty analysis in electric field calculations. NeuroImage 188, 821–834 (2019). https://doi.org/10.1016/j.neuroimage.2018.12.053
+33. Thielscher, A., Opitz, A., Windhoff, M. Impact of the gyral geometry on the electric field induced by transcranial magnetic stimulation. NeuroImage 54, 234–243 (2011). https://doi.org/10.1016/j.neuroimage.2010.07.061
