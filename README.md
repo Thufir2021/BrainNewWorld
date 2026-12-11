@@ -46,6 +46,21 @@ a tumour has not been shown.
 **Limits.** One training run per model. Three of the 16 validation heads were also used to pick the best epoch.
 The 30 test heads have not been evaluated yet.
 
+## Roadmap
+
+Healthy heads (above) are done. Next, the tumour. Details in German: [PLAN.md](PLAN.md).
+
+| Step | What | Done when |
+|---|---|---|
+| A | Settle the skull: compare SHARM, SimNIBS and IXI025 | one source for skull and CSF is chosen |
+| B | Tumour head models: TumorSynth zones + SimNIBS `charm` + `add_tissues_to_upsampled` | 3 ReMIND heads meshed cleanly |
+| C | More tumour data from TCIA (whole heads with skull) | list with licence per collection |
+| D | Conductivity targets for necrosis, active tumour, oedema (measured order, ranking loss) | targets follow the measured order |
+| E | Train the network on tumour heads | beats the formula without a network |
+| F | Check the maps: synthetic heads, measured order, ADEPT | all checks done |
+| G | Electric field in SimNIBS with the predicted maps | sphere and standard SimNIBS reproduced |
+| H | Localise hotspot and centre of gravity, compare with direct cortical stimulation | distance measured for all models |
+
 ## Run it
 
 Training and comparison need an NVIDIA GPU with CUDA.
