@@ -50,7 +50,10 @@ a tumour has not been shown.
 The 30 test heads have not been evaluated yet.
 
 **Skull and CSF.** Compared with SimNIBS on three heads, the SHARM labels agree well for brain (Dice 0.95), less for
-CSF (0.72) and poorly for skull (0.63); SHARM makes the skull 40–60 % thicker. Step I below settles this.
+CSF (0.72) and poorly for skull (0.63). Step I checked this against IXI025 (IT'IS, semi-manual labels): IT'IS and SimNIBS
+agree no better (skull Dice 0.69, CSF 0.54). In the skull vault, the skull-to-brain volume ratio is 0.27 for IT'IS,
+0.30–0.36 for SimNIBS and 0.33–0.37 for SHARM (same heads as SimNIBS: −7 % to +22 %). No source is a reliable
+reference for skull and CSF.
 
 ## Plan
 
@@ -70,8 +73,8 @@ with tests that do not share the training assumptions.
 | VIII | Localisation | find hotspot and centre of gravity, measure distance to direct cortical stimulation |
 
 **I. Skull**
-- IXI025 as a third, independent reference next to SHARM and SimNIBS
-- if still unclear: weight skull and CSF lower in the loss (e.g. 0.5) and report them separately
+- done: IXI025 compared with SHARM and SimNIBS; no source agrees well with another (see above)
+- so: weight skull and CSF lower in the loss (0.5), report them separately, keep IXI025 as an external test head
 
 **II. Tumour head models.** `charm` has no tumour class and leaves a hole. Per head:
 - TumorSynth: whole tumour plus oedema, enhancing tumour and necrosis (input T1 with contrast, optional T2 and FLAIR)
