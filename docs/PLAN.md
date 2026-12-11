@@ -20,16 +20,16 @@ Stand 11.12.2026 · nur Forschung · Literatur: `RECHERCHE.md`
 
 ## Fahrplan
 
-| | Was | Weiter, wenn |
+| | Titel | Inhalt |
 |---|---|---|
-| I | Schädel-Frage | Quelle für Schädel/Liquor gewählt |
-| II | Tumorköpfe ohne Loch | 3 ReMIND-Köpfe sauber vernetzt |
-| III | TCIA-Daten | Liste mit Lizenz + ganzem Kopf |
-| IV | σ-Ziele Tumor | Ziele folgen Messreihenfolge |
-| V | Modell im Tumor | besser als Formel ohne Netz |
-| VI | Karten prüfen | alle Prüfwege ausgewertet |
-| VII | E-Feld | Kugel + Standard-SimNIBS reproduziert |
-| VIII | Lokalisation | Abstand zu DCS für alle Modelle |
+| I | Schädel-Frage | SHARM, SimNIBS und IXI025 vergleichen, Quelle für Schädel und Liquor wählen |
+| II | Tumorköpfe ohne Loch | TumorSynth-Zonen + `charm` + `add_tissues_to_upsampled`, Test mit/ohne Inpainting |
+| III | TCIA-Daten | Tumorköpfe mit Schädel suchen, Lizenz und Sequenzen prüfen |
+| IV | σ-Ziele Tumor | Werte für Nekrose, aktiven Tumor und Ödem nach gemessener Reihenfolge |
+| V | Modell im Tumor | CondNet-TART auf Tumorköpfen trainieren, gegen Tabelle und Formel |
+| VI | Karten prüfen | künstliche Köpfe, Messreihenfolge, ADEPT |
+| VII | E-Feld | σ-Karten in SimNIBS, nTMS-Feld berechnen |
+| VIII | Lokalisation | Hotspot und CoG bestimmen, Abstand zu DCS/DES messen |
 
 **I: Schädel**
 - IXI025 als dritte Quelle neben SHARM und SimNIBS
