@@ -11,14 +11,14 @@ including heads with a tumour, where one fixed value per tissue may not be enoug
 
 An independent PyTorch reimplementation of the CondNet-TART architecture described by Kubota, Kodera and
 Hirata (2025), trained from scratch on public data. It is not the authors' code. Where the paper leaves a
-detail open, the choice is listed at the top of `modell.py`. Code and comments are in German.
+detail open, the choice is listed at the top of `src/modell.py`. Code and comments are in German.
 
 | File | Purpose |
 |---|---|
-| `daten_holen.py` | downloads heads from SHARM and ReMIND and converts them to one format |
-| `modell.py` | networks and loss functions |
-| `trainieren.py` | pretraining on tissues, training on conductivity, evaluation |
-| `vergleichen.py` | compares all models head by head, including a simple table baseline |
+| `src/daten_holen.py` | downloads heads from SHARM and ReMIND and converts them to one format |
+| `src/modell.py` | networks and loss functions |
+| `src/trainieren.py` | pretraining on tissues, training on conductivity, evaluation |
+| `src/vergleichen.py` | compares all models head by head, including a simple table baseline |
 | `results/` | settings, training curves and scores of every run, plus the comparison log |
 
 ## Results so far
@@ -48,18 +48,18 @@ The 30 test heads have not been evaluated yet.
 
 ## Roadmap
 
-Healthy heads (above) are done. Next, the tumour. Details in German: [PLAN.md](PLAN.md).
+Healthy heads (above) are done. Next, the tumour. Details in German: [docs/PLAN.md](docs/PLAN.md).
 
 | Step | What | Done when |
 |---|---|---|
-| A | Settle the skull: compare SHARM, SimNIBS and IXI025 | one source for skull and CSF is chosen |
-| B | Tumour head models: TumorSynth zones + SimNIBS `charm` + `add_tissues_to_upsampled` | 3 ReMIND heads meshed cleanly |
-| C | More tumour data from TCIA (whole heads with skull) | list with licence per collection |
-| D | Conductivity targets for necrosis, active tumour, oedema (measured order, ranking loss) | targets follow the measured order |
-| E | Train the network on tumour heads | beats the formula without a network |
-| F | Check the maps: synthetic heads, measured order, ADEPT | all checks done |
-| G | Electric field in SimNIBS with the predicted maps | sphere and standard SimNIBS reproduced |
-| H | Localise hotspot and centre of gravity, compare with direct cortical stimulation | distance measured for all models |
+| I | Settle the skull: compare SHARM, SimNIBS and IXI025 | one source for skull and CSF is chosen |
+| II | Tumour head models: TumorSynth zones + SimNIBS `charm` + `add_tissues_to_upsampled` | 3 ReMIND heads meshed cleanly |
+| III | More tumour data from TCIA (whole heads with skull) | list with licence per collection |
+| IV | Conductivity targets for necrosis, active tumour, oedema (measured order, ranking loss) | targets follow the measured order |
+| V | Train the network on tumour heads | beats the formula without a network |
+| VI | Check the maps: synthetic heads, measured order, ADEPT | all checks done |
+| VII | Electric field in SimNIBS with the predicted maps | sphere and standard SimNIBS reproduced |
+| VIII | Localise hotspot and centre of gravity, compare with direct cortical stimulation | distance measured for all models |
 
 ## Run it
 
@@ -67,15 +67,15 @@ Training and comparison need an NVIDIA GPU with CUDA.
 
 ```
 pip install -r requirements.txt
-python -m pytest -q
-python daten_holen.py sharm 196
-python trainieren.py schichten
-python trainieren.py gewebe --koepfe 40
-python trainieren.py sigma --art fixed --koepfe 40 --stapel 24
-python trainieren.py sigma --art trainable --koepfe 40 --stapel 24
-python trainieren.py sigma --art neu --koepfe 40 --stapel 24
-python trainieren.py sigma --art unet --koepfe 40 --stapel 24
-python vergleichen.py
+python -m pytest -q src
+python src/daten_holen.py sharm 196
+python src/trainieren.py schichten
+python src/trainieren.py gewebe --koepfe 40
+python src/trainieren.py sigma --art fixed --koepfe 40 --stapel 24
+python src/trainieren.py sigma --art trainable --koepfe 40 --stapel 24
+python src/trainieren.py sigma --art neu --koepfe 40 --stapel 24
+python src/trainieren.py sigma --art unet --koepfe 40 --stapel 24
+python src/vergleichen.py
 ```
 
 ## Data

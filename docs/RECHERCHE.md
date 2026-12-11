@@ -77,7 +77,7 @@ Stand: 11.12.2026. Erstellt mit KI-Unterstützung (Claude, Skill „deep-researc
 |---|---|---|---|---|
 | BraTS 2021 (1251 Gliome) [12] | T1, T1 mit Kontrastmittel, T2, FLAIR | NCR, ED, ET, von Experten | Training der Tumorzonen; TumorSynth und das U-Net von AutoSimTTF bauen darauf auf | Ohne Schädel und auf SRI-24 registriert: nutzlos für Haut, Schädel und Liquor |
 | ReMIND, TCIA (114, davon 102 mit T1, T2 und Maske) | T1 (meist mit Kontrastmittel), T2 | Tumor gesamt | Ganzer Kopf mit Tumor, CC BY 4.0 | Gesicht entfernt; nur 13 mit T1 ohne Kontrastmittel; keine Zonen (über TumorSynth ergänzen) |
-| Weitere TCIA-Kollektionen | je nach Kollektion | meist Tumor | Mehr Tumorköpfe | Noch nicht geprüft: Viele sind ohne Schädel; Lizenz und T2 je Kollektion klären (Schritt C) |
+| Weitere TCIA-Kollektionen | je nach Kollektion | meist Tumor | Mehr Tumorköpfe | Noch nicht geprüft: Viele sind ohne Schädel; Lizenz und T2 je Kollektion klären (Schritt III) |
 | SHARM (196 Gesunde) | T1, T2 | 15 Gewebe | Vortraining für den gesunden Kopf | Schädel 40–60 % zu dick gegenüber SimNIBS |
 | ADEPT (120 simuliert, 36 mit Tumor) | simulierte MRT | bekannte Leitfähigkeit | Prüfung der Methode | Frequenz des MRT (MHz) |
 

@@ -1,5 +1,5 @@
 """Vergleicht alle Phase-1-Modelle je Validierungskopf, auch mit der einfachsten Methode:
-Gewebe erkennen und den Tabellenwert einsetzen ("tabelle").   python vergleichen.py
+Gewebe erkennen und den Tabellenwert einsetzen ("tabelle").   python src/vergleichen.py
 """
 import itertools
 import types

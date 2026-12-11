@@ -1,9 +1,9 @@
 """Training und Auswertung für Phase 1.
 
-    python trainieren.py schichten                          alle SHARM-Köpfe in 2D-Schichten zerlegen
-    python trainieren.py gewebe --koepfe 40                 Vortraining: Gewebe erkennen
-    python trainieren.py sigma --art trainable --koepfe 40  Leitfähigkeit, vortrainiert (auch: fixed)
-    python trainieren.py sigma --art neu --koepfe 40        gleiches Netz ohne Vortraining (auch: unet)
+    python src/trainieren.py schichten                          alle SHARM-Köpfe in 2D-Schichten zerlegen
+    python src/trainieren.py gewebe --koepfe 40                 Vortraining: Gewebe erkennen
+    python src/trainieren.py sigma --art trainable --koepfe 40  Leitfähigkeit, vortrainiert (auch: fixed)
+    python src/trainieren.py sigma --art neu --koepfe 40        gleiches Netz ohne Vortraining (auch: unet)
 
 Ergebnisse stehen in modelle/<name>/ergebnis.json. Die Testköpfe werden nur mit --test ausgewertet.
 """
@@ -19,7 +19,7 @@ import torch
 
 from modell import KLASSEN, SKALA, UNGUELTIG, Tart, UNet, tabellen, verlust_gewebe, verlust_sigma
 
-HIER = Path(__file__).parent
+HIER = Path(__file__).parent.parent  # Projektordner, nicht src/
 SCHICHTEN = HIER / "daten" / "schichten"
 MODELLE = HIER / "modelle"
 
@@ -35,7 +35,7 @@ def aufteilen(personen):
 def schichten():
     dateien = sorted((HIER / "daten" / "sharm").glob("*.npz"))
     if len(dateien) != 196:
-        raise SystemExit(f"Erst {len(dateien)} von 196 Köpfen geladen: python daten_holen.py sharm 196")
+        raise SystemExit(f"Erst {len(dateien)} von 196 Köpfen geladen: python src/daten_holen.py sharm 196")
     SCHICHTEN.mkdir(parents=True, exist_ok=True)
 
     def lesen(datei):

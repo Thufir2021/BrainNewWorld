@@ -1,8 +1,8 @@
 """Holt Köpfe aus öffentlichen Datenbanken und legt sie einheitlich ab.
 
-    python daten_holen.py sharm 3     Gesunde mit 15 Gewebelabels (etwa 45 MB je Kopf)
-    python daten_holen.py remind 3    Tumorpatienten mit Tumormaske
-    python daten_holen.py zeigen      was liegt schon auf der Platte?
+    python src/daten_holen.py sharm 3     Gesunde mit 15 Gewebelabels (etwa 45 MB je Kopf)
+    python src/daten_holen.py remind 3    Tumorpatienten mit Tumormaske
+    python src/daten_holen.py zeigen      was liegt schon auf der Platte?
 
 Jeder Kopf wird zu daten/<quelle>/<id>.npz mit 256 x 256 x 256 Voxeln, 1 mm, Achsen RAS:
     t1, t2   float16, 0 bis 1 (geteilt durch das 99,9. Perzentil)
@@ -20,7 +20,7 @@ from pathlib import Path
 
 import numpy as np
 
-ZIEL = Path(__file__).parent / "daten"
+ZIEL = Path(__file__).parent.parent / "daten"  # Daten liegen neben src/
 SHARM = "https://ndownloader.figshare.com/files/61363684"
 TCIA = "https://services.cancerimagingarchive.net/nbia-api/services/v1/"
 

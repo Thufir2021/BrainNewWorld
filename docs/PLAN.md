@@ -20,22 +20,22 @@ Stand 11.12.2026 · nur Forschung · Literatur: `RECHERCHE.md`
 
 ## Fahrplan
 
-| | Was | Dauer | Weiter, wenn |
-|---|---|---|---|
-| A | Schädel-Frage | 2 T | Quelle für Schädel/Liquor gewählt |
-| B | Tumorköpfe ohne Loch | 1 W | 3 ReMIND-Köpfe sauber vernetzt |
-| C | TCIA-Daten | 2 T | Liste mit Lizenz + ganzem Kopf |
-| D | σ-Ziele Tumor | 3 T | Ziele folgen Messreihenfolge |
-| E | Modell im Tumor | 3–4 W | besser als Formel ohne Netz |
-| F | Karten prüfen | 1 W | alle Prüfwege ausgewertet |
-| G | E-Feld | 2 W | Kugel + Standard-SimNIBS reproduziert |
-| H | Lokalisation | 3–4 W | Abstand zu DCS für alle Modelle |
+| | Was | Weiter, wenn |
+|---|---|---|
+| I | Schädel-Frage | Quelle für Schädel/Liquor gewählt |
+| II | Tumorköpfe ohne Loch | 3 ReMIND-Köpfe sauber vernetzt |
+| III | TCIA-Daten | Liste mit Lizenz + ganzem Kopf |
+| IV | σ-Ziele Tumor | Ziele folgen Messreihenfolge |
+| V | Modell im Tumor | besser als Formel ohne Netz |
+| VI | Karten prüfen | alle Prüfwege ausgewertet |
+| VII | E-Feld | Kugel + Standard-SimNIBS reproduziert |
+| VIII | Lokalisation | Abstand zu DCS für alle Modelle |
 
-**A: Schädel**
+**I: Schädel**
 - IXI025 als dritte Quelle neben SHARM und SimNIBS
 - sonst Schädel und Liquor im Verlust schwächer gewichten (0,5)
 
-**B: Tumorköpfe**
+**II: Tumorköpfe**
 - TumorSynth → Zonen (Ödem, aktiv, Nekrose); Eingabe T1c (+T2, FLAIR), ohne Schädel, SRI-24
 - Inpainting (FastSurfer-LIT oder VBG), nur falls der Test es verlangt
 - `charm` → Haut, Schädel, Liquor, GM, WM
@@ -46,26 +46,26 @@ Stand 11.12.2026 · nur Forschung · Literatur: `RECHERCHE.md`
 - offen: TumorSynth unter WSL2?
 - Aufwand: `charm` ~1 h/Kopf
 
-**C: TCIA**
+**III: TCIA**
 - nur ganze Köpfe **mit Schädel**, T1 oder T2
 - je Kollektion: Lizenz, Personenzahl, Sequenzen · nur lokal
 
-**D: σ-Ziele**
+**IV: σ-Ziele**
 - Start: Formel Paper 3 `σ = 0,1 + 0,5·(0,3·(1−T1) + 0,7·T2)`
 - Leitplanke, OP-Messung (140 Hz): Nekrose 0,26 > aktiv 0,20 > Ödem 0,12 > WM 0,08 S/m → nur Reihenfolge übernehmen
 - zufällige Regeln je Kopf
 - **Kandidat:** Kubota 2026 (J. Neural Eng.): Rang-, Statistik- und Glätte-Verlust, ohne voxelweise Ziele → Volltext fehlt
 
-**E: Modell**
+**V: Modell**
 - Paper 3 nachbauen (Batch 16, 50 Epochen, Tumor ×3)
 - dann eigene Änderungen einzeln, je 3 Startwerte
 - Gegner: Tabelle · fester Tumorwert 0,35 · Formel ohne Netz
-- Risiko: Pseudo-Labels → nur F zählt
+- Risiko: Pseudo-Labels → nur VI zählt
 
-**G: E-Feld**
+**VII: E-Feld**
 - σ aufs SimNIBS-Netz · Tests: Kugel, Standard-SimNIBS · Monte-Carlo über σ
 
-**H: Lokalisation**
+**VIII: Lokalisation**
 - wie Paper 2: MEP-gewichtet, Hotspot ≥ 70 %, Stopp < 50 mm², CoG; zusätzlich Regression nach Weise/Numssen
 - Modelle: Kugel · SimNIBS fest · Tumor fest · DL
 - DCS nur zum Testen
@@ -97,7 +97,7 @@ Stand 11.12.2026 · nur Forschung · Literatur: `RECHERCHE.md`
 - BraTS 2021: Tumorzonen, ohne Schädel
 - IXI025: Referenzkopf, nie im Training
 - Aufteilung: 150 / 16 / 30 nach Person
-- laden: `python daten_holen.py sharm|remind|zeigen`
+- laden: `python src/daten_holen.py sharm|remind|zeigen`
 
 ## Technik
 
@@ -106,8 +106,8 @@ Stand 11.12.2026 · nur Forschung · Literatur: `RECHERCHE.md`
 - E-Feld: Gleichungssystem einmal vorbereiten, für alle Spulen wiederverwenden
 - SimNIBS-Patch für Leerzeichen in `brain_surface.py` → nach Neuinstallation wiederholen
 - MLOps:
-  - Manifest + MLflow vor E
-  - Snakemake mit B
+  - Manifest + MLflow vor V
+  - Snakemake mit II
   - eine YAML-Datei pro Lauf
   - Paketversionen sperren
   - Berichten nach CLAIM und TRIPOD+AI
