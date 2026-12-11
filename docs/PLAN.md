@@ -1,6 +1,6 @@
 # BrainNewWorld: Plan
 
-Vor einer Hirntumor-OP wird die Handmotorik mit nTMS kartiert. Das Navigationssystem rechnet dabei mit einem stark vereinfachten Kopfmodell und berücksichtigt nicht, dass Nekrose, aktiver Tumor und Ödem Strom unterschiedlich leiten. Die Karte liegt deshalb im Mittel 11,4 mm neben der direkten Stimulation in der OP (Weiss Lucas 2020). BrainNewWorld schätzt die Leitfähigkeit jedes Voxels direkt aus T1 und T2, damit das E-Feld und damit Hotspot und CoG genauer werden.
+Vor einer Hirntumor-OP wird die Handmotorik mit nTMS kartiert. Das Navigationssystem rechnet dabei mit einem stark vereinfachten Kopfmodell und berücksichtigt nicht, dass Nekrose, aktiver Tumor und Ödem Strom unterschiedlich leiten. Die Karte liegt im Mittel 11,4 mm neben der direkten Stimulation in der OP (Weiss Lucas 2020); ein Teil davon kann am Kopfmodell liegen. BrainNewWorld schätzt die Leitfähigkeit jedes Voxels direkt aus T1 und T2, damit das E-Feld und damit Hotspot und CoG genauer werden.
 
 Nur Forschung · Literatur: `RECHERCHE.md`
 
